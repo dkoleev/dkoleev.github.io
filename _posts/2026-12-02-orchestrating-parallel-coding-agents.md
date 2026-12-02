@@ -3,11 +3,11 @@ title: "Orchestrating parallel coding agents on a Unity project"
 date: 2026-12-02
 ---
 
-Running coding agents in parallel on a real Unity project breaks down quickly if every agent edits the same checkout, invents its own conventions, or merges unreviewed diffs. In a private mobile game template (`unity-mobile-game-template`, supporting URP 2D and URP 3D), I combined Matt Pocock's engineering workflow skills with my open-source [`implement-tasks`](https://github.com/dkoleev/skills) and `task-review` skills to turn a `Backlog.md` task queue into parallel Git worktrees, independent cross-model reviews, and CI-gated GitHub pull requests.
+When multiple coding agents edit the same Unity checkout at once, they collide on scenes, drift from project conventions, and land unreviewed diffs. On a private mobile game template (`unity-mobile-game-template`, supporting URP 2D and URP 3D), I paired Matt Pocock's engineering workflow skills with my open-source [`implement-tasks`](https://github.com/dkoleev/skills) and `task-review` skills. Together they connect a `Backlog.md` task queue to parallel Git worktrees, cross-model peer reviews, and CI-gated GitHub pull requests.
 
-Matt Pocock's [`mattpocock/skills`](https://github.com/mattpocock/skills) already cover the engineering discipline of a single task: `grill-with-docs` resolves design ambiguity, `to-spec` writes a specification, `to-tickets` slices it into vertical tasks, `tdd` enforces red-before-green tests at public interfaces, and `pr` formats pull requests. My contribution in [`dkoleev/skills`](https://github.com/dkoleev/skills) connects those skills to an execution loop: a `Backlog.md` queue, parallel isolated Git worktrees managed in [Herdr](https://herdr.dev/), risk-based cross-harness routing, a first-party three-axis `task-review` skill, post-review `SHIP_PR` handoff, and a self-hosted GitHub Actions gate.
+Matt Pocock's [`mattpocock/skills`](https://github.com/mattpocock/skills) handle the engineering discipline of a single task: `grill-with-docs` resolves design ambiguity, `to-spec` writes a specification, `to-tickets` slices it into vertical tasks, `tdd` enforces red-before-green tests at public interfaces, and `pr` formats pull requests. My contribution in [`dkoleev/skills`](https://github.com/dkoleev/skills) wires those skills into a multi-agent execution loop using a `Backlog.md` queue, isolated Git worktrees in [Herdr](https://herdr.dev/), risk-based cross-harness routing, a first-party three-axis `task-review` skill, post-review `SHIP_PR` handoff, and a self-hosted GitHub Actions gate.
 
-To make the workflow concrete without exposing the private Unity repository, this case study traces one feature end to end: adding an on-demand Android **Device Smoke** workflow (`doc-3`, `TASK-35`, `PR #32`) while a second agent resolved a Unity `QualitySettings` `vSyncCount` regression (`TASK-33`, `PR #31`) in parallel.
+In that private repository, an on-demand Android Device Smoke workflow (`doc-3`, `TASK-35`, `PR #32`) shipped alongside a parallel fix for a Unity `QualitySettings` `vSyncCount` regression (`TASK-33`, `PR #31`).
 
 ## Codebase foundation: deep modules and TDD
 
@@ -15,18 +15,16 @@ Following Matt Pocock's guide, ["How to Make Codebases AI Agents Love"](https://
 
 Runtime code lives in a three-tier acyclic assembly graph (`autoReferenced: false`):
 
-- **Level 0 (Infrastructure):** `Game.Save`, `Game.Configs`, `Game.Analytics`, `Game.Scenes`
-- **Level 1 (Domain rules):** `Game.Core` and `Game.Settings`, compiled with `noEngineReferences: true` and checked by an EditMode architectural test (`ArchitectureGuardTests.cs`) that forbids `UnityEngine` references
-- **Level 2 (Presentation):** mutually isolated `Game.View2D`, `Game.View3D`, and `Game.UI` assemblies
-- **Level 3 (Composition):** `Game.App` wires concrete adapters through VContainer without referencing `Game.View2D` or `Game.View3D` directly
+- Level 0 (Infrastructure): `Game.Save`, `Game.Configs`, `Game.Analytics`, `Game.Scenes`
+- Level 1 (Domain rules): `Game.Core` and `Game.Settings`, compiled with `noEngineReferences: true` and checked by an EditMode architectural test (`ArchitectureGuardTests.cs`) that forbids `UnityEngine` references
+- Level 2 (Presentation): mutually isolated `Game.View2D`, `Game.View3D`, and `Game.UI` assemblies
+- Level 3 (Composition): `Game.App` wires concrete adapters through VContainer without referencing `Game.View2D` or `Game.View3D` directly
 
-Each module exposes only public interfaces and a `<Module>Module.Register(IContainerBuilder)` entry point. Implementations stay `internal` without `InternalsVisibleTo`. When a Worker runs `/tdd`, it writes failing behavioral tests strictly against those public seams first, such as driving `IPlayerProgress` or `IPlayerSettings` with an in-memory `ISaveStorage` fake, or testing the Android E2E bot (`Tools/Bot`) through its command-line entry with `adb` and Poco substituted.
+Each module exposes only public interfaces and a `<Module>Module.Register(IContainerBuilder)` entry point, keeping implementations `internal` without `InternalsVisibleTo`. When a Worker runs `/tdd`, it writes failing behavioral tests against those public seams first, such as driving `IPlayerProgress` or `IPlayerSettings` with an in-memory `ISaveStorage` fake, or testing the Android E2E bot (`Tools/Bot`) through its command-line entry with `adb` and Poco substituted.
 
 ## End-to-end architecture
 
 ![End-to-end implement-tasks workflow for Device Smoke](/assets/images/orchestrating-parallel-coding-agents/workflow-architecture.svg)
-
-Every task moves through four stages: upstream specification and ticket slicing, parallel worktree dispatch in Herdr, independent three-axis review, and `SHIP_PR` delivery into GitHub Actions.
 
 ## Stage 1: upstream planning with Backlog.md
 
@@ -40,7 +38,7 @@ Next, `to-spec` wrote specification `doc-3` (*On-device verification: Device Smo
 - `TASK-38` and `TASK-39`: `monkey` crash/ANR check + `metrics.json`, and upgrade over the previous green nightly APK (both depend on `TASK-37`)
 - `TASK-40`: Runner `On-Demand Check` and `Scheduled Check` declarations (depends on `TASK-35`, `TASK-36`, `TASK-69`)
 
-Here is an excerpt from `TASK-35` showing the exact contract handed to the Worker and Reviewer:
+The `TASK-35` card defines the contract handed to the Worker and Reviewer:
 
 ```markdown
 id: TASK-35
@@ -61,26 +59,22 @@ Acceptance Criteria:
 
 ## Stage 2: parallel worktree dispatch and cross-harness routing
 
-When `implement-tasks` runs in `pr` delivery mode, it updates the card status to `In Progress` in the primary checkout, then forks each task worktree from `origin/main` (`base_sha`), not from the primary checkout's local `HEAD`. Keeping `Backlog.md` tracker commits out of task branches prevents parallel pull requests from colliding on Markdown status files when they merge.
+In `pr` delivery mode, `implement-tasks` updates the card status to `In Progress` in the primary checkout, then forks each task worktree from `origin/main` (`base_sha`) instead of branching from the primary checkout's local `HEAD`. Keeping `Backlog.md` tracker commits out of task branches prevents parallel pull requests from colliding on Markdown status files when they merge.
 
 On `2026-12-01` at `08:05 UTC`, the Runner dispatched two independent tasks concurrently from the same `origin/main` commit (`82635be5`):
 
 1. `TASK-35` (Device Smoke CI workflow) in worktree `tasks-task-35` on branch `tasks/task-35`
 2. `TASK-33` (analyzing and reverting an unintended `vSyncCount` `1 -> 0` change in `ProjectSettings/QualitySettings.asset`) in worktree `tasks-task-33` on branch `tasks/task-33`
 
-Assignments come from a local browser editor (`implement-tasks --configure`) backed by `.agents/implement-tasks-routing.json`. The Runner evaluates rules from top to bottom and picks the first matching rule. When **Independent Reviewer** is enabled, it prefers a Reviewer from a different harness and model family than the Worker.
+Assignments come from a local browser editor (`implement-tasks --configure`) backed by `.agents/implement-tasks-routing.json`. The Runner evaluates rules from top to bottom and picks the first matching rule. When Independent Reviewer is enabled, it prefers a Reviewer from a different harness and model family than the Worker.
 
 ![Local routing editor showing the High-risk / architectural rule](/assets/images/orchestrating-parallel-coding-agents/router-editor-high-risk.png)
 
-Because `TASK-35` introduced a GitHub Actions workflow with shared device concurrency and runner registration changes, it matched Rule 1 (`High-risk / architectural`):
+Because `TASK-35` introduced a GitHub Actions workflow with shared device concurrency and runner registration changes, it matched Rule 1 (`High-risk / architectural`), assigning `codex` (`gpt-6.2-sol`, effort `medium`) as Worker and `claude` (`opus`, effort `medium`) as Reviewer at Review Depth `deep`.
 
-- **Worker:** `codex` (`gpt-6.2-sol`, effort `medium`)
-- **Reviewer:** `claude` (`opus`, effort `medium`)
-- **Review Depth:** `deep`
+At the same time, `TASK-33` matched Rule 2 (`Typical`), assigning `claude` (`sonnet`, `medium`) as Worker and `codex` (`gpt-6.2-sol`, `medium`) as Reviewer at depth `standard`.
 
-At the exact same time, `TASK-33` matched Rule 2 (`Typical`), assigning `claude` (`sonnet`, `medium`) as Worker and `codex` (`gpt-6.2-sol`, `medium`) as Reviewer at depth `standard`.
-
-Each task's state is persisted in `<git-common-dir>/implement-tasks/<task-id>/run.json`. Below is a sanitized excerpt from `TASK-35`'s archived Run Record:
+Each task's state is persisted in `<git-common-dir>/implement-tasks/<task-id>/run.json`, as shown in this sanitized excerpt from `TASK-35`'s archived Run Record:
 
 ```json
 {
@@ -112,13 +106,13 @@ Inside `tasks-task-35`, the `codex` Worker implemented `.github/workflows/device
 
 ## Stage 3: independent three-axis peer review
 
-Originally, `implement-tasks` delegated peer review to the external `code-review` skill from `mattpocock/skills`, which checks two axes: **Spec** and **Standards**. In practice, three gaps appeared (`ADR-0009`):
+Originally, `implement-tasks` delegated peer review to the external `code-review` skill from `mattpocock/skills`, which checks two axes: Spec and Standards. In practice, three gaps appeared (`ADR-0009`):
 
 1. A diff can follow every documented rule and satisfy its acceptance criteria on paper while still shipping a logic bug, a data-loss path, or untested risky branches.
 2. Every task paid the same review cost regardless of risk, and stylistic judgment calls from Fowler's smell baseline could trigger unnecessary back-and-forth rounds.
 3. Relying on an external skill's file layout meant any upstream change could break the Review Loop contract.
 
-To fix this, I created the first-party [`task-review`](https://github.com/dkoleev/skills) skill. It keeps **Spec** and **Standards** (with Fowler's smell baseline pinned strictly as `note` findings), adds a third **Correctness** axis inspired by [`ponytail-review`](https://github.com/DietrichGebert/ponytail) (requiring a concrete reachable production failure case for every blocking finding), and scales reading scope by **Review Depth**:
+To fix this, I created the first-party [`task-review`](https://github.com/dkoleev/skills) skill. It keeps Spec and Standards (with Fowler's smell baseline pinned strictly as `note` findings), adds a third Correctness axis inspired by [`ponytail-review`](https://github.com/DietrichGebert/ponytail) (requiring a concrete reachable production failure case for every blocking finding), and scales reading scope by Review Depth:
 
 - `none`: skips review for rule-matched tasks without disabling the Approval Gate
 - `light`: reads the diff and checks bugs visible in the diff
@@ -127,7 +121,7 @@ To fix this, I created the first-party [`task-review`](https://github.com/dkolee
 
 A pass on one axis never hides a failure on another. Only `blocking` findings open a Correction Round (capped at 5 rounds before escalating to a human). Non-blocking improvements and smells are recorded as `note` entries in `summary.md`.
 
-On `TASK-35` commit `69642ef`, the `claude` (`opus`) Reviewer ran at `deep` and returned `0 blocking, 4 notes` (`verdict: pass`, `approval=human`). Here is an excerpt from the archived `review-report.md`:
+On `TASK-35` commit `69642ef`, the `claude` (`opus`) Reviewer ran at `deep` and returned `0 blocking, 4 notes` (`verdict: pass`, `approval=human`). The archived `review-report.md` records those findings:
 
 ```markdown
 Review Depth: deep — TASK-35 review-6e30c852, round 0, sha 69642ef
@@ -145,9 +139,9 @@ Spec: 0 blocking, 2 notes · Standards: 0 blocking, 1 note · Correctness: 0 blo
 Verdict: pass. approval=human
 ```
 
-Because `approval=human` paused the task at the Approval Gate, I read those notes in the Summary Pane before merging. Even though neither issue was blocking, wiping Unity's `Library/` cache would add roughly 5 minutes to every Device Smoke run and the next `PR Tests` run. I asked for those two notes to be fixed in Round 1 (`c372efd`): copying `clean: false` plus `git clean -fd -e Library -e Logs -e Temp` from `pr-tests.yml`, and appending summary rows incrementally as each mode finishes. The Reviewer ran a delta-only re-review on `69642ef..c372efd` and cleared it with zero findings.
+Because `approval=human` paused the task at the Approval Gate, I read those notes in the Summary Pane before merging. Even though neither issue was blocking, wiping Unity's `Library/` cache would add roughly 5 minutes to every Device Smoke run and the next `PR Tests` run. I asked the Worker to fix both notes in Round 1 (`c372efd`): copying `clean: false` plus `git clean -fd -e Library -e Logs -e Temp` from `pr-tests.yml`, and appending summary rows incrementally as each mode finishes. The Reviewer ran a delta-only re-review on `69642ef..c372efd` and cleared it with zero findings.
 
-Meanwhile, in the concurrent `TASK-33` lane, the `codex` Reviewer (`standard` depth) opened 3 Correction Rounds before issuing `pass` on `c41f9d0`, showing how the same loop handles iterative fixes without blocking unrelated tasks.
+Meanwhile, in the concurrent `TASK-33` lane, the `codex` Reviewer (`standard` depth) opened 3 Correction Rounds before issuing `pass` on `c41f9d0`.
 
 ## Stage 4: SHIP_PR, `/pr`, and GitHub Actions CI
 
@@ -159,7 +153,7 @@ SHIP_PR task=TASK-35 token=ship-1e3f054a base=main
 2. Open the PR with `gh pr create --base main --head tasks/task-35`. Format the body with `.agents/skills/pr/SKILL.md` when present and use `GLOSSARY.md` terms.
 ```
 
-Using `/pr`, the Worker formatted `PR #32` with an ASCII execution diagram, structured `Before / After / Pending` evidence, and a `Merge Danger` block (`Door: Two-way`, `Blast Radius: Android device CI`).
+Using `/pr`, the Worker formatted `PR #32` with an ASCII execution diagram, `Before / After / Pending` evidence, and a `Merge Danger` block (`Door: Two-way`, `Blast Radius: Android device CI`).
 
 Once the PR opens, the Runner monitors GitHub Actions via `gh pr checks <pr-url> --watch`. If CI fails, the Runner fetches the failing logs with `gh run view --log-failed` and sends them straight back to the Worker in its still-open worktree for a fix, local re-verification, and fresh push (still bounded by the 5-round cap). If advancing `main` creates a merge conflict (`mergeStateStatus: DIRTY`), the Runner catches it before asking for human approval and routes the conflict back to the Worker.
 
@@ -167,11 +161,17 @@ On `TASK-35`, the self-hosted `PR Tests` (`unity-tests`) workflow ran on `69642e
 
 ## Where automation stops
 
-Autonomous parallel execution works only when the boundaries are explicit:
+### Shared Unity assets
 
-- **Shared Unity assets serialize integration:** Tasks touching `.unity` scenes, `.prefab` files, `AddressableAssetsData/**`, `Packages/manifest.json`, or `ProjectSettings/**` cannot safely integrate in parallel because of Unity YAML GUID collisions and shared asset serialization. Live Unity Editor runs must also serialize or use isolated headless `-batchmode` checks per worktree.
-- **Human Approval Gate:** Auto-merge applies only to routine single-module changes with zero verification gaps. Any `High-risk / architectural` task, sensitive path (`.github/workflows/**`, `Tools/CI/**`, `Packages/**`, `ProjectSettings/**`, `docs/adr/**`, `Assets/Game/Save/**`), visual/scene/UI edit, verification gap (like `TASK-35` AC #6), 5-round escalation, or `--handle` run pauses in `awaiting_approval` with an open Summary Pane.
-- **Physical hardware (`Device Gate`):** For checks that require the attached phone, `.agents/implement-tasks-auto-merge.md` declares an optional `On-Demand Check` (`device <task-id>`). The Runner offers it at `awaiting_approval` without blocking auto-merge on routine tasks, while `Nightly Extended` runs on `main` in the same `android-device` queue and proposes a `Backlog.md` task if it turns red.
+Tasks touching `.unity` scenes, `.prefab` files, `AddressableAssetsData/**`, `Packages/manifest.json`, or `ProjectSettings/**` serialize integration because parallel merges risk Unity YAML GUID collisions and shared asset conflicts. Live Unity Editor runs also serialize or use isolated headless `-batchmode` checks per worktree.
+
+### Human Approval Gate
+
+Auto-merge applies only to routine single-module changes with zero verification gaps. Any `High-risk / architectural` task, sensitive path (`.github/workflows/**`, `Tools/CI/**`, `Packages/**`, `ProjectSettings/**`, `docs/adr/**`, `Assets/Game/Save/**`), visual/scene/UI edit, verification gap (like `TASK-35` AC #6), 5-round escalation, or `--handle` run pauses in `awaiting_approval` with an open Summary Pane.
+
+### Physical hardware
+
+For checks that require the attached phone, `.agents/implement-tasks-auto-merge.md` declares an optional `On-Demand Check` (`device <task-id>`). The Runner offers it at `awaiting_approval` without blocking auto-merge on routine tasks, while `Nightly Extended` runs on `main` in the same `android-device` queue and proposes a `Backlog.md` task if it turns red.
 
 ## Try the workflow yourself
 
