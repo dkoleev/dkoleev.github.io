@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "humanizer-zh": {
+      "commit": "f4518a8eab97b8bfebc66a89d34320a89bef6930",
+      "computedHash": "19fe06f48c6c540268b33c3f88b26439506fa4186d1c0b27fda57acb3876dd66",
+      "skillPath": "SKILL.md",
+      "source": "op7418/Humanizer-zh",
+      "sourceType": "github"
+    },
+    "no-ai-slop": {
+      "commit": "000650b156983f5159695b441477f4e63b25dc85",
+      "computedHash": "325408c3843e4a9d148a439fa665a0722d1248e23da8ef84646c9647ff4b3f88",
+      "skillPath": "skills/no-ai-slop/SKILL.md",
+      "source": "petergyang/no-ai-slop",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
