@@ -1,0 +1,7 @@
+interface:
+  display_name: "Edit Article"
+  short_description: "Two-stage article edit (no-ai-slop, then humanizer) with a diff for technical review"
+  default_prompt: "Use $edit-article on this article file."
+
+policy:
+  allow_implicit_invocation: false

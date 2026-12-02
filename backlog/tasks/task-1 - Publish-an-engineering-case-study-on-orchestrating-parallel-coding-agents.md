@@ -1,9 +1,10 @@
 ---
 id: TASK-1
 title: Publish an engineering case study on orchestrating parallel coding agents
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-02T11:23:24Z'
+updated_date: '2026-12-02T14:47:42Z'
 labels:
   - ready-for-human
 dependencies: []
@@ -39,3 +40,24 @@ ordinal: 1000
 - [ ] #2 На примере Device Smoke показана цепочка от спецификации и графа задач до параллельных запусков, PR и CI. Схема, кадр router editor и согласованные выдержки из архивных артефактов доступны читателю без доступа к Unity-репозиторию. Показано, как правило определило назначения Worker и Reviewer и глубину ревью.
 - [ ] #3 В LinkedIn опубликована самостоятельная англоязычная статья с одной схемой, разбором одного инженерного решения и ссылкой на полную версию. Статья добавлена в Featured, ссылки на обе версии записаны в TASK-1.
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Before publishing, edit the draft with the edit-article skill (dkoleev/skills): npx skills add dkoleev/skills --skill edit-article, plus its companions no-ai-slop and humanizer (see skills README).
+
+Prepared full English case study, visuals, and LinkedIn draft (pending human review and publishing):
+- Blog post: _posts/2026-12-02-orchestrating-parallel-coding-agents.md
+- Canonical URL (after push): https://dkoleev.github.io/2026/12/02/orchestrating-parallel-coding-agents.html
+- Visuals:
+  - assets/images/orchestrating-parallel-coding-agents/workflow-architecture.svg
+  - assets/images/orchestrating-parallel-coding-agents/router-editor-high-risk.png
+  - assets/images/orchestrating-parallel-coding-agents/linkedin-three-axis-review.png (source: linkedin-three-axis-review.svg)
+- LinkedIn draft: backlog/drafts/task-1-linkedin-article.md
+- Jekyll config: excluded backlog/, skills-lock.json, and README.md in _config.yml
+
+Remaining human steps:
+1. Review the post, visuals, and LinkedIn draft, then push dkoleev.github.io to origin/main.
+2. Verify the live article renders on https://dkoleev.github.io/ (index.md lists site.posts automatically).
+3. Publish the LinkedIn article with linkedin-three-axis-review.png, pin it to Featured, record both final URLs here, check off AC #1-#3, and move TASK-1 to Done.
+<!-- SECTION:NOTES:END -->

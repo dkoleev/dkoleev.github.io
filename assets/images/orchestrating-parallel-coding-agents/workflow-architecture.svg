@@ -1,0 +1,178 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .panel { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 10; }
+      .card { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+      .card-blue { fill: #0d1117; stroke: #58a6ff; stroke-width: 1.5; rx: 8; }
+      .card-purple { fill: #0d1117; stroke: #bc8cff; stroke-width: 1.5; rx: 8; }
+      .card-green { fill: #0d1117; stroke: #3fb950; stroke-width: 1.5; rx: 8; }
+      .card-amber { fill: #0d1117; stroke: #d29922; stroke-width: 1.5; rx: 8; }
+      .title { fill: #e6edf3; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 20px; font-weight: 700; }
+      .subtitle { fill: #8b949e; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 13px; }
+      .sec-title { fill: #e6edf3; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.3px; }
+      .box-title { fill: #e6edf3; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 13px; font-weight: 700; }
+      .box-text { fill: #8b949e; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 11.5px; }
+      .mono { fill: #79c0ff; font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace; font-size: 11px; }
+      .mono-green { fill: #3fb950; font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace; font-size: 11px; }
+      .mono-amber { fill: #d29922; font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace; font-size: 11px; }
+      .mono-purple { fill: #d2a8ff; font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace; font-size: 11px; }
+      .arrow { stroke: #58a6ff; stroke-width: 2; fill: none; }
+      .arrow-muted { stroke: #8b949e; stroke-width: 1.75; fill: none; }
+      .arrow-purple { stroke: #bc8cff; stroke-width: 1.75; fill: none; }
+      .arrow-loop { stroke: #d29922; stroke-width: 1.75; stroke-dasharray: 5 4; fill: none; }
+    </style>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#58a6ff"/>
+    </marker>
+    <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b949e"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#bc8cff"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#d29922"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="bg" x="0" y="0" width="1200" height="760"/>
+
+  <!-- Header -->
+  <text class="title" x="28" y="38">implement-tasks: Parallel Agent Pipeline (Device Smoke Case Study)</text>
+  <text class="subtitle" x="28" y="58">Upstream mattpocock/skills + Backlog.md queue + Herdr worktrees + 3-axis task-review + Self-hosted GitHub Actions</text>
+
+  <!-- Section 1: Upstream Planning -->
+  <rect class="panel" x="24" y="74" width="1152" height="114" rx="10"/>
+  <text class="sec-title" x="40" y="96">1. UPSTREAM PLANNING &amp; TASK GRAPH</text>
+
+  <rect class="card" x="40" y="108" width="240" height="66" rx="8"/>
+  <text class="box-title" x="54" y="129">/grill-with-docs</text>
+  <text class="box-text" x="54" y="147">Resolves architecture &amp; terms</text>
+  <text class="mono" x="54" y="164">GLOSSARY.md · ADR-0006</text>
+
+  <line class="arrow-muted" x1="280" y1="141" x2="312" y2="141" marker-end="url(#arr-muted)"/>
+
+  <rect class="card" x="316" y="108" width="250" height="66" rx="8"/>
+  <text class="box-title" x="330" y="129">/to-spec</text>
+  <text class="box-text" x="330" y="147">Device Smoke, Nightly, Device Gate</text>
+  <text class="mono" x="330" y="164">backlog/docs/specifications/doc-3</text>
+
+  <line class="arrow-muted" x1="566" y1="141" x2="598" y2="141" marker-end="url(#arr-muted)"/>
+
+  <rect class="card" x="602" y="108" width="558" height="66" rx="8"/>
+  <text class="box-title" x="616" y="129">/to-tickets -> Backlog.md Dependency Graph</text>
+  <text class="box-text" x="616" y="147">TASK-35 (Device Smoke) -> TASK-36 (Nightly) -> TASK-37 (Bg/Resume) -> TASK-38 &amp; TASK-39</text>
+  <text class="mono" x="616" y="164">plus TASK-40 (Runner Device Gate) · clean branching from origin/main (82635be5)</text>
+
+  <!-- Section 2: Parallel Herdr Dispatch -->
+  <rect class="panel" x="24" y="202" width="1152" height="388" rx="10"/>
+  <text class="sec-title" x="40" y="224">2. PARALLEL HERDR DISPATCH FROM origin/main (2026-12-01, base_sha: 82635be5)</text>
+
+  <!-- Lane A: TASK-35 -->
+  <rect class="card-blue" x="40" y="236" width="1120" height="214" rx="8"/>
+  <text class="box-title" x="56" y="258">Lane A · TASK-35: Device Smoke Workflow</text>
+  <text class="mono" x="340" y="258">Rule: High-risk / architectural · Review Depth: deep · Worktree: tasks-task-35 (tasks/task-35)</text>
+
+  <!-- Lane A Boxes -->
+  <rect class="card" x="56" y="272" width="196" height="114" rx="8"/>
+  <text class="box-title" x="68" y="294">1. Worker (codex)</text>
+  <text class="mono" x="68" y="311">gpt-6.2-sol · medium</text>
+  <text class="box-text" x="68" y="330">/tdd + workflow fixtures</text>
+  <text class="box-text" x="68" y="347">244 Edit · 17 Play · 23 Bot</text>
+  <text class="mono-green" x="68" y="368">Commit: 69642ef</text>
+
+  <line class="arrow" x1="252" y1="329" x2="274" y2="329" marker-end="url(#arr-blue)"/>
+
+  <rect class="card" x="278" y="272" width="212" height="114" rx="8"/>
+  <text class="box-title" x="290" y="294">2. Reviewer (claude)</text>
+  <text class="mono-purple" x="290" y="311">opus · medium · deep</text>
+  <text class="box-text" x="290" y="330">task-review (3 axes):</text>
+  <text class="box-text" x="290" y="347">Spec · Standards · Correctness</text>
+  <text class="mono-amber" x="290" y="368">Rd 0: 0 blocking, 4 notes</text>
+
+  <line class="arrow" x1="490" y1="329" x2="512" y2="329" marker-end="url(#arr-blue)"/>
+
+  <rect class="card" x="516" y="272" width="192" height="114" rx="8"/>
+  <text class="box-title" x="528" y="294">3. SHIP_PR + /pr</text>
+  <text class="mono" x="528" y="311">$ship_token handoff</text>
+  <text class="box-text" x="528" y="330">Push tasks/task-35</text>
+  <text class="box-text" x="528" y="347">Summary, Evidence, Danger</text>
+  <text class="mono-green" x="528" y="368">Opened PR #32</text>
+
+  <line class="arrow" x1="708" y1="329" x2="730" y2="329" marker-end="url(#arr-blue)"/>
+
+  <rect class="card" x="734" y="272" width="202" height="114" rx="8"/>
+  <text class="box-title" x="746" y="294">4. GitHub Actions CI</text>
+  <text class="mono" x="746" y="311">Self-hosted PR Tests</text>
+  <text class="box-text" x="746" y="330">unity-tests on 69642ef</text>
+  <text class="box-text" x="746" y="347">and Round 1 (c372efd)</text>
+  <text class="mono-green" x="746" y="368">Pass: 08:26Z &amp; 08:44Z</text>
+
+  <line class="arrow" x1="936" y1="329" x2="958" y2="329" marker-end="url(#arr-blue)"/>
+
+  <rect class="card-green" x="962" y="272" width="182" height="114" rx="8"/>
+  <text class="box-title" x="974" y="294">5. Approval Gate</text>
+  <text class="mono-amber" x="974" y="311">Sensitive paths + AC #6</text>
+  <text class="box-text" x="974" y="330">Pulled Notes 3 &amp; 4 into</text>
+  <text class="box-text" x="974" y="347">Round 1 -> delta pass</text>
+  <text class="mono-green" x="974" y="368">Merged: b20aa5c7</text>
+
+  <!-- Return loop -->
+  <path class="arrow-loop" d="M 865 386 L 865 426 L 154 426 L 154 390" marker-end="url(#arr-amber)"/>
+  <text class="mono-amber" x="176" y="416">Feedback loop (max 5 rounds): blocking review findings or gh run view --log-failed return to open worktree</text>
+
+  <!-- Lane B: TASK-33 -->
+  <rect class="card-purple" x="40" y="464" width="1120" height="112" rx="8"/>
+  <text class="box-title" x="56" y="486">Lane B · TASK-33: vSyncCount 1 -&gt; 0 Analysis (Concurrent)</text>
+  <text class="mono-purple" x="425" y="486">Rule: Typical · Review Depth: standard · Worktree: tasks-task-33 (tasks/task-33)</text>
+
+  <rect class="card" x="56" y="500" width="250" height="62" rx="8"/>
+  <text class="box-title" x="68" y="520">Worker (claude / sonnet)</text>
+  <text class="box-text" x="68" y="538">QualitySettings.asset + analysis doc</text>
+  <text class="mono" x="68" y="554">Commit: c41f9d0</text>
+
+  <line class="arrow-purple" x1="306" y1="531" x2="334" y2="531" marker-end="url(#arr-purple)"/>
+
+  <rect class="card" x="338" y="500" width="260" height="62" rx="8"/>
+  <text class="box-title" x="350" y="520">Reviewer (codex / gpt-6.2-sol)</text>
+  <text class="box-text" x="350" y="538">standard depth · 3 correction rounds</text>
+  <text class="mono-green" x="350" y="554">Verdict: pass</text>
+
+  <line class="arrow-purple" x1="598" y1="531" x2="626" y2="531" marker-end="url(#arr-purple)"/>
+
+  <rect class="card" x="630" y="500" width="240" height="62" rx="8"/>
+  <text class="box-title" x="642" y="520">SHIP_PR -&gt; PR #31 + CI</text>
+  <text class="box-text" x="642" y="538">PR Tests (unity-tests)</text>
+  <text class="mono-green" x="642" y="554">CI: pass</text>
+
+  <line class="arrow-purple" x1="870" y1="531" x2="898" y2="531" marker-end="url(#arr-purple)"/>
+
+  <rect class="card-green" x="902" y="500" width="242" height="62" rx="8"/>
+  <text class="box-title" x="914" y="520">Human approve -&gt; Merge</text>
+  <text class="box-text" x="914" y="538">ProjectSettings/** sensitive path</text>
+  <text class="mono-green" x="914" y="554">Merged: b6a96052</text>
+
+  <!-- Section 3: Post-Merge & Boundaries -->
+  <rect class="panel" x="24" y="604" width="1152" height="136" rx="10"/>
+  <text class="sec-title" x="40" y="626">3. POST-MERGE SYNC &amp; AUTOMATION BOUNDARIES</text>
+
+  <rect class="card" x="40" y="638" width="360" height="88" rx="8"/>
+  <text class="box-title" x="54" y="658">Primary Checkout Sync &amp; Cleanup</text>
+  <text class="box-text" x="54" y="677">sync_pr.py fast-forwards main -&gt; Backlog.md</text>
+  <text class="box-text" x="54" y="694">Done commit (648a0960) -&gt; removes worktree,</text>
+  <text class="mono" x="54" y="711">branch, and Herdr space automatically</text>
+
+  <rect class="card-amber" x="420" y="638" width="360" height="88" rx="8"/>
+  <text class="box-title" x="434" y="658">Shared Unity Asset Serialization</text>
+  <text class="box-text" x="434" y="677">Tasks touching .unity scenes, .prefab files,</text>
+  <text class="box-text" x="434" y="694">Packages/, or ProjectSettings/ serialize</text>
+  <text class="mono-amber" x="434" y="711">integration to avoid YAML GUID collisions</text>
+
+  <rect class="card" x="800" y="638" width="360" height="88" rx="8"/>
+  <text class="box-title" x="814" y="658">Physical Device Gate (android-device)</text>
+  <text class="box-text" x="814" y="677">Device Smoke offered at awaiting-approval;</text>
+  <text class="box-text" x="814" y="694">never blocks auto-merge. Nightly Extended</text>
+  <text class="mono" x="814" y="711">proposes a task on red without halting queue</text>
+</svg>

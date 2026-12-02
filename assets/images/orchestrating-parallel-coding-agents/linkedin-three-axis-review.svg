@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="1200" height="760">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; }
+      .panel { fill: #161b22; stroke: #30363d; stroke-width: 1.5; rx: 10; }
+      .card { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; rx: 8; }
+      .card-blue { fill: #0d1117; stroke: #58a6ff; stroke-width: 1.75; rx: 8; }
+      .card-amber { fill: #0d1117; stroke: #d29922; stroke-width: 1.75; rx: 8; }
+      .card-purple { fill: #0d1117; stroke: #bc8cff; stroke-width: 1.75; rx: 8; }
+      .card-green { fill: #0d1117; stroke: #3fb950; stroke-width: 1.75; rx: 8; }
+      .title { fill: #e6edf3; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 21px; font-weight: 700; }
+      .subtitle { fill: #8b949e; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; }
+      .sec-title { fill: #e6edf3; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.3px; }
+      .axis-title { fill: #e6edf3; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 16px; font-weight: 700; }
+      .box-title { fill: #e6edf3; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 13.5px; font-weight: 700; }
+      .box-text { fill: #c9d1d9; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 12.5px; }
+      .muted { fill: #8b949e; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; font-size: 12px; }
+      .mono-blue { fill: #79c0ff; font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace; font-size: 11.5px; }
+      .mono-amber { fill: #d29922; font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace; font-size: 11.5px; }
+      .mono-purple { fill: #d2a8ff; font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace; font-size: 11.5px; }
+      .mono-green { fill: #3fb950; font-family: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace; font-size: 11.5px; }
+      .arrow { stroke: #8b949e; stroke-width: 2; fill: none; }
+      .arrow-green { stroke: #3fb950; stroke-width: 2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#8b949e"/>
+    </marker>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#3fb950"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="760"/>
+
+  <!-- Header -->
+  <text class="title" x="32" y="42">Independent Three-Axis Peer Review (task-review) + Cross-Harness Routing</text>
+  <text class="subtitle" x="32" y="64">Traced on Unity TASK-35 (Android Device Smoke workflow): pass on one axis never hides a failure on another</text>
+
+  <!-- Top Routing Bar -->
+  <rect class="panel" x="32" y="84" width="1136" height="106" rx="10"/>
+  <text class="sec-title" x="50" y="108">1. RISK-BASED ROUTING &amp; CROSS-FAMILY ASSIGNMENT</text>
+
+  <rect class="card" x="50" y="120" width="290" height="56" rx="8"/>
+  <text class="box-title" x="64" y="142">TASK-35: Device Smoke CI</text>
+  <text class="mono-blue" x="64" y="162">Rule: High-risk / architectural</text>
+
+  <line class="arrow" x1="340" y1="148" x2="376" y2="148" marker-end="url(#arr)"/>
+
+  <rect class="card" x="380" y="120" width="290" height="56" rx="8"/>
+  <text class="box-title" x="394" y="142">Worker: codex (gpt-6.2-sol)</text>
+  <text class="muted" x="394" y="162">Effort: medium · Commit: 69642ef</text>
+
+  <line class="arrow" x1="670" y1="148" x2="706" y2="148" marker-end="url(#arr)"/>
+
+  <rect class="card-purple" x="710" y="120" width="440" height="56" rx="8"/>
+  <text class="box-title" x="724" y="142">Independent Reviewer: claude (opus)</text>
+  <text class="mono-purple" x="724" y="162">Different harness &amp; family · Review Depth: deep</text>
+
+  <!-- Middle Three Axes -->
+  <rect class="panel" x="32" y="208" width="1136" height="330" rx="10"/>
+  <text class="sec-title" x="50" y="232">2. THREE SEPARATE REVIEW AXES (ROUND 0 ON 69642ef)</text>
+
+  <!-- Axis 1: Spec -->
+  <rect class="card-blue" x="50" y="248" width="352" height="272" rx="8"/>
+  <text class="axis-title" x="68" y="276">Axis 1 · Spec</text>
+  <text class="mono-blue" x="68" y="296">From mattpocock/skills (code-review)</text>
+  <text class="box-text" x="68" y="326">Checks every acceptance criterion</text>
+  <text class="box-text" x="68" y="346">and blocks scope creep at all depths.</text>
+  <line x1="68" y1="364" x2="384" y2="364" stroke="#30363d" stroke-width="1"/>
+  <text class="box-title" x="68" y="388">TASK-35 Findings (2 notes):</text>
+  <text class="box-text" x="68" y="410">1. AC #6 needs live phone dispatch</text>
+  <text class="box-text" x="68" y="428">   after merge on main -&gt; approval=human</text>
+  <text class="box-text" x="68" y="452">2. Fresh install uses adb install -r</text>
+  <text class="box-text" x="68" y="470">   + pm clear (matches Tools/Bot docs)</text>
+  <text class="mono-green" x="68" y="502">Spec: 0 blocking, 2 notes</text>
+
+  <!-- Axis 2: Standards -->
+  <rect class="card-amber" x="424" y="248" width="352" height="272" rx="8"/>
+  <text class="axis-title" x="442" y="276">Axis 2 · Standards</text>
+  <text class="mono-amber" x="442" y="296">From mattpocock/skills + repo rules</text>
+  <text class="box-text" x="442" y="326">Checks AGENTS.md, ADRs, glossary,</text>
+  <text class="box-text" x="442" y="346">plus Fowler smell baseline (as notes).</text>
+  <line x1="442" y1="364" x2="758" y2="364" stroke="#30363d" stroke-width="1"/>
+  <text class="box-title" x="442" y="388">TASK-35 Finding (1 note):</text>
+  <text class="box-text" x="442" y="410">3. device-smoke.yml:39 uses default</text>
+  <text class="box-text" x="442" y="428">   clean: true, wiping Unity Library/</text>
+  <text class="box-text" x="442" y="446">   cache (~5 min cold import penalty</text>
+  <text class="box-text" x="442" y="464">   on Device Smoke and next PR Tests)</text>
+  <text class="mono-green" x="442" y="502">Standards: 0 blocking, 1 note</text>
+
+  <!-- Axis 3: Correctness -->
+  <rect class="card-purple" x="798" y="248" width="352" height="272" rx="8"/>
+  <text class="axis-title" x="816" y="276">Axis 3 · Correctness (Added)</text>
+  <text class="mono-purple" x="816" y="296">Adapts ponytail-review concrete cases</text>
+  <text class="box-text" x="816" y="326">At deep: reads all callers &amp; full flow;</text>
+  <text class="box-text" x="816" y="346">checks Bug, Risk, Missing test, Scale.</text>
+  <line x1="816" y1="364" x2="1132" y2="364" stroke="#30363d" stroke-width="1"/>
+  <text class="box-title" x="816" y="388">TASK-35 Finding (1 note):</text>
+  <text class="box-text" x="816" y="410">4. device-smoke.yml:118 writes job</text>
+  <text class="box-text" x="816" y="428">   summary only after the mode loop.</text>
+  <text class="box-text" x="816" y="446">   Case: 90-min timeout or cancel</text>
+  <text class="box-text" x="816" y="464">   leaves summary completely empty.</text>
+  <text class="mono-green" x="816" y="502">Correctness: 0 blocking, 1 note</text>
+
+  <!-- Bottom Resolution Bar -->
+  <rect class="panel" x="32" y="556" width="1136" height="172" rx="10"/>
+  <text class="sec-title" x="50" y="580">3. BLOCKING VS NOTE RESOLUTION &amp; HUMAN APPROVAL GATE</text>
+
+  <rect class="card" x="50" y="594" width="330" height="116" rx="8"/>
+  <text class="box-title" x="66" y="618">Finding Severity Rule</text>
+  <text class="box-text" x="66" y="640">• blocking (reachable bug, missing AC,</text>
+  <text class="box-text" x="66" y="658">  broken rule) -&gt; Correction Round (max 5)</text>
+  <text class="box-text" x="66" y="680">• note (non-blocking, smells, trade-offs)</text>
+  <text class="box-text" x="66" y="698">  -&gt; recorded in summary.md</text>
+
+  <line class="arrow" x1="380" y1="652" x2="416" y2="652" marker-end="url(#arr)"/>
+
+  <rect class="card-amber" x="420" y="594" width="350" height="116" rx="8"/>
+  <text class="box-title" x="436" y="618">Round 1 (c372efd) &amp; Delta Review</text>
+  <text class="box-text" x="436" y="640">Engineer reviewed summary.md at Gate</text>
+  <text class="box-text" x="436" y="658">and pulled Notes 3 &amp; 4 into Round 1:</text>
+  <text class="box-text" x="436" y="678">clean: false + incremental summary rows.</text>
+  <text class="mono-green" x="436" y="698">Delta review: 0 blocking, 0 notes</text>
+
+  <line class="arrow-green" x1="770" y1="652" x2="806" y2="652" marker-end="url(#arr-g)"/>
+
+  <rect class="card-green" x="810" y="594" width="340" height="116" rx="8"/>
+  <text class="box-title" x="826" y="618">Verified Delivery (PR #32)</text>
+  <text class="box-text" x="826" y="640">SHIP_PR ($ship_token) -&gt; /pr body</text>
+  <text class="box-text" x="826" y="658">Self-hosted PR Tests (unity-tests): green</text>
+  <text class="box-text" x="826" y="678">Human approve TASK-35 -&gt; merged</text>
+  <text class="mono-green" x="826" y="698">Merge: b20aa5c7 · Done: 648a0960</text>
+</svg>
