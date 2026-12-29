@@ -1,7 +1,9 @@
 ---
 layout: default
-title: Home
+title: Blog and portfolio
 ---
+[← Survival Rust Island](/)
+
 # Welcome to My Blog
 
 ### About Me
