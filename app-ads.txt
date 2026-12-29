@@ -1518,6 +1518,7 @@ themediagrid.com, IRK975, RESELLER, 35d5010d7789b49d
 pubmatic.com, 157663, RESELLER, 5d62403b186f2ace
 pubmatic.com, 156559, RESELLER, 5d62403b186f2ace
 rubiconproject.com, 27172, RESELLER, 0bfd66d529a55807
+yango-ads.com, 99368458, DIRECT
 thunder-monetize.com, 9550919845, RESELLER
 taurusx.com, 80614, RESELLER
 video.unrulymedia.com, 2099898025, RESELLER
@@ -2400,6 +2401,7 @@ appnexus.com, 12969, RESELLER, f5ab79cb980f11d1
 adyoulike.com, f78b24039641337f06634ab9a3da4b48, RESELLER, 4ad745ead2958bf7
 appnexus.com, 16455, RESELLER, f5ab79cb980f11d1
 gothamads.com, 399, RESELLER, d9c86e5dec870222
+yandex.com, 99368458, DIRECT
 webeyemob.com, 70628, RESELLER
 smartadserver.com, 4568, RESELLER, 060d053dcf45cbf3
 themediagrid.com, B8N9YH, RESELLER, 35d5010d7789b49d
@@ -2464,3 +2466,34 @@ videoheroes.tv, 212428, RESELLER, 064bc410192443d8
 video.unrulymedia.com, 475093422, RESELLER
 rubiconproject.com, 27714, RESELLER, 0bfd66d529a55807
 rubiconproject.com, 23876, RESELLER, 0bfd66d529a55807
+admixer.com, 1092035158, RESELLER
+ads.sber.ru, 1092035158, DIRECT
+ads.vk.com, 1092035158, DIRECT
+adwmg.com, 1092035158, RESELLER
+betweendigital.ru, 1092035158, DIRECT
+bid.mindtos, 1092035158, DIRECT
+bidease.com, 1092035158, DIRECT
+bigo.sg, 1092035158, RESELLER
+buzzoola.com/ru/, 1092035158, DIRECT
+byyd.me, 1092035158, DIRECT
+dsp.videolink.host, 1092035158, DIRECT
+gamoshi.io, 267-b4800, RESELLER
+hybrid.ai, 1092035158, DIRECT
+ignitemediatech.com, 1092035158, RESELLER
+lacunaads.com, 1092035158, DIRECT
+lbs-ru1.ads.betweendigital.com, 1092035158, DIRECT
+mediasniper.ru, 1092035158, DIRECT
+mintegral.com, 1092035158, DIRECT
+ozon.ru, 1092035158, DIRECT
+persona.ly, 1092035158, DIRECT
+pubmatic.com, 1092035158, RESELLER
+rtb.dvgroup.com, 1092035158, DIRECT
+rtb.zentotem.net, 1092035158, DIRECT
+sape.ru, 1092035158, DIRECT
+soloway.ru, 1092035158, DIRECT
+ssp.al-adtech.com, 1092035158, DIRECT
+target.vk.ru, 1092035158, DIRECT
+upravel.com, 1092035158, DIRECT
+ushareit.com, 1092035158, DIRECT
+vk_eu.rtb.rtblab.net, 1092035158, DIRECT
+zmaticoo.com, 1092035158, DIRECT
